@@ -1,0 +1,20 @@
+{
+    "configurations": [
+        {
+            "name": "Linux",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "${workspaceFolder}/rtssmpay/include",
+                "${workspaceFolder}/rtssmpay_host/include",
+                "${workspaceFolder}/rtssmpay_console/include"
+            ],
+            "defines": [],
+            "compilerPath": "/usr/bin/g++-14",
+            "cStandard": "c17",
+            "cppStandard": "c++20",
+            "intelliSenseMode": "linux-gcc-x64",
+            "compileCommands": "${workspaceFolder}/.build/debug/compile_commands.json"
+        }
+    ],
+    "version": 4
+}

@@ -1,0 +1,18 @@
+
+[log]
+level       = "info"                                                            # trace | debug | info | warning | error | critical
+pattern     = "%(time) [%(thread_id)] %(log_level:<8) %(logger:<14) %(message)"
+time_format = "%Y-%m-%dT%H:%M:%S.%Qns"
+timezone    = "utc"                                                             # utc | local
+
+
+[log.console]
+enabled = true
+level   = "warning"
+
+[log.file]
+enabled      = true
+directory    = "logs"       # relative to this config file's directory
+filename     = "rtssmpay_host.log"
+max_size_mb  = 100
+max_backups  = 10

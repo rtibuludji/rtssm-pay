@@ -39,6 +39,15 @@
 *.app
 
 # Build directories
+.target/
+.target/**
+.build/
+.build/**
+.build-*/
+.package/
+.package/**
+.package-*/
+
 build/
 Build/
 build-*/

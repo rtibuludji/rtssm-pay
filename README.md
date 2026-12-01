@@ -1,2 +1,2 @@
 # rtssm-pay
-AES/TR-31 Payment HSM Simulator for Financial Testing
+AES/TR-31 Payment Software Security Module for Financial Testing

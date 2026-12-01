@@ -1,0 +1,8 @@
+
+file(GLOB_RECURSE RTSSMPAY_HOST_HEADERS CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/include/*.hpp")
+file(GLOB_RECURSE RTSSMPAY_HOST_SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp")
+
+# main() stays out of the core library so tests can link the core without a second main.
+set(RTSSMPAY_HOST_MAIN "${CMAKE_CURRENT_SOURCE_DIR}/src/main.cpp")
+list(REMOVE_ITEM RTSSMPAY_HOST_SOURCES "${RTSSMPAY_HOST_MAIN}")
+

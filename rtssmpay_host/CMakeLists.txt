@@ -33,12 +33,15 @@ FetchContent_Declare(
   GIT_SHALLOW    TRUE
 )
 
-# ---- quill ----
+# ---- spdlog ----
+set(SPDLOG_USE_STD_FORMAT ON CACHE BOOL "" FORCE)
+
 FetchContent_Declare(
-    quill
-    GIT_REPOSITORY https://github.com/odygrd/quill.git
-    GIT_TAG        v13.0.0
+    spdlog
+    GIT_REPOSITORY https://github.com/gabime/spdlog.git
+    GIT_TAG v1.15.0 # Check GitHub for the latest release tag
 )
+FetchContent_MakeAvailable(spdlog)
 
 # ---- standalone asio ----
 # Asio ships no CMakeLists.txt, so we only fetch it and define our own target.
@@ -50,7 +53,7 @@ FetchContent_Declare(
 )
 
 
-FetchContent_MakeAvailable(tomlplusplus quill asio)
+FetchContent_MakeAvailable(tomlplusplus spdlog asio)
 
 if(NOT TARGET asio::asio)
     add_library(asio INTERFACE)
@@ -94,8 +97,8 @@ if(RTSSMPAY_HOST_SOURCES)
     target_link_libraries(${PROJECT_NAME}_core
         PUBLIC
             tomlplusplus::tomlplusplus
+            spdlog::spdlog
             asio::asio
-            quill::quill
             # rtssmpay::rtssmpay
     )    
 endif()

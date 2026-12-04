@@ -13,9 +13,6 @@
             "binaryDir": "${sourceDir}/.build/${presetName}",
             "installDir": "${sourceDir}/.package/${presetName}",
             "cacheVariables": {
-                "CMAKE_C_COMPILER": "gcc",
-                "CMAKE_C_STANDARD": "17",
-                "CMAKE_C_STANDARD_REQUIRED": "YES",
                 "CMAKE_C_EXTENSIONS": "OFF",
                 "CMAKE_CXX_COMPILER": "g++",
                 "CMAKE_CXX_STANDARD": "20",

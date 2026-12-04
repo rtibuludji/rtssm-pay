@@ -79,6 +79,17 @@ if(NOT RTSSMPAY_HOST_MAIN)
 endif()
 
 #
+# Add version header
+#
+string(TIMESTAMP PROJECT_BUILD_DATE "%Y-%m-%d %H:%M:%S UTC" UTC)
+
+configure_file(
+  ${CMAKE_CURRENT_LIST_DIR}/cmake/version.hpp.in
+  ${PROJECT_SOURCE_DIR}/include/version.hpp
+  @ONLY
+)
+
+#
 # ${PROJECT_NAME}_core: everything except main(), so tests can link against it.
 #
 

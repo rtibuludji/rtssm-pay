@@ -29,6 +29,19 @@ if(NOT RTSSMPAY_CONSOLE_MAIN)
     message(FATAL_ERROR "RTSSMPAY_CONSOLE_MAIN is empty")
 endif()
 
+#
+# Add version header
+#
+string(TIMESTAMP PROJECT_BUILD_DATE "%Y-%m-%d %H:%M:%S UTC" UTC)
+
+configure_file(
+  ${CMAKE_CURRENT_LIST_DIR}/cmake/version.hpp.in
+  ${PROJECT_SOURCE_DIR}/include/version.hpp
+  @ONLY
+)
+
+
+
 add_executable(rtssmpay_console
     ${RTSSMPAY_CONSOLE_MAIN}
     ${RTSSMPAY_CONSOLE_SOURCES}
